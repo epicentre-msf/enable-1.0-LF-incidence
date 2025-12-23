@@ -1,0 +1,523 @@
+---
+title: "Incidence of symptomatic Lassa fever infection in West African countries: a prospective, multi-site cohort study (the Enable Lassa Research Programme)"
+subtitle: "Supplementary Information"
+author: "The Enable Lassa Research Programme (ENABLE 1.0) Consortium"
+date: "`r Sys.Date()`"
+output:
+  officedown::rdocx_document:
+    toc: TRUE
+---
+
+```{r include = FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  dpi = 300,
+  tab.topcaption = TRUE,
+  tab.cap.style = "Table Caption",
+  tab.cap.pre = "Table S",
+  tab.cap.sep = ": ",
+  fig.cap.style = "Image Caption",
+  fig.cap.pre = "Figure S",
+  fig.cap.sep = ": "
+)
+```
+
+
+```{r load-libraries, warning = FALSE, message = FALSE}
+
+
+library(ggplot2)
+library(gt)
+library(gtsummary)
+library(fs)
+library(flextable)
+library(here)
+library(officer)
+library(stringr)
+library(glue)
+```
+
+```{r load-datasets}
+
+dir_input <- here("local/outputs")
+
+```
+
+
+# Ethics
+
+```{r tab-ethics, eval = TRUE}
+
+tab_ethics <- readxl::read_xlsx(here("ethics/tab_ethics.xlsx"))
+
+tab_ethics |> gt::gt(groupname_col = "Site") |>
+   gt::tab_header(title = "Ethical approvals obtained for the Enable programme.") |>
+  gt::tab_footnote(
+    footnote = "No approval number was assigned to applications at this time. Subsequently, an amendment was approved with number 017/06/2023.",
+    locations = cells_body(columns = 3, rows = 6)
+  )
+
+```
+
+\newpage
+# Follow-up of participants
+
+## Duration of follow-up
+
+```{r tab-fu-duration, eval = TRUE}
+
+gt_eos_all <- readRDS(fs::path(dir_input, "gt_eos_all.rds"))
+
+as_gt(gt_eos_all) |>
+  gt::tab_header(title = "Follow up of participants: duration and reasons for non-completion.")
+
+```
+
+\newpage
+## Early termination
+
+
+```{r tab-fu-eos, eval = TRUE}
+
+gt_eos_early <- readRDS(fs::path(dir_input, "gt_eos_early.rds"))
+
+as_gt(gt_eos_early) |>
+  gt::tab_header(title = "Early termination: participants characteristics and reasons for non-completion.")
+
+```
+\newpage
+## Active follow-up
+
+```{r tab-fu-active, eval = TRUE}
+
+gt_fu_fev_dis_active <- readRDS(fs::path(dir_input, "gt_fu_fev_dis_active.rds"))
+
+as_gt(gt_fu_fev_dis_active) |>
+  gt::tab_header(title = "Active follow-up of participants: contact attempts, mode of contact, completion rate, outcome of contact.")
+
+```
+\newpage
+## Passive follow-up
+
+```{r tab-fu-passive, eval = TRUE}
+
+gt_fu_dis_passive <- readRDS(fs::path(dir_input, "gt_fu_dis_passive.rds"))
+
+as_gt(gt_fu_dis_passive) |>
+  gt::tab_header(title = "Summary of passive follow-up visits of participants.")
+
+```
+
+\newpage
+# Additional details on the methods
+
+## Missing data
+
+A total of 7,321 suspected Lassa fever (LF) cases were identified through suspected case evaluations (SCEs), during which blood samples were collected for both malaria rapid diagnostic tests (RDTs) and Lassa virus (LASV) reverse transcription polymerase chain reaction (RT-PCR) testing. Table XX summarises missing data patterns for the SCE forms, malaria RDTs, and LASV RT-PCRs.
+
+* **Missing SCE form**: One confirmed LF case from Edo State, Nigeria, did not have a corresponding SCE form. The participant presented to a health facility, had a blood sample collected, but the SCE form was not completed. Two days later, the participant was confirmed LASV-positive by RT-PCR and was admitted to an isolation unit.
+
+* **"Don't know" responses in symptom reporting**: During SCE, symptom questions could be marked as "Don't know" if the medical staff were unable to assess the presence or absence of the symptom. As shown in Table XX, this response was used in less than 2% of cases for most symptoms. However, 13% (940/7,321) of participants had a "Don't know" response for hypotension, with 97% (913/940) of these from Benin.
+
+* **Malaria RDT not conducted**: Overall, 2.7% (198/7,321) of malaria RDTs were not performed, with 93% (184/198) of these from Benin. Malaria RDTs were conducted either at point-of-care using finger prick tests or in the laboratory using collected blood samples. For analysis, point-of-care results were used when available; otherwise, lab results were used. If no test was conducted, neither result was available. In Benin, 27% (50/184) of the missed tests occurred between April and June 2023, coinciding with rumours in communities that lab tests required upfront payment, discouraging sample collection. The remaining missing tests were distributed sporadically across sites, mostly due to stockouts of testing materials. In addition, 3 malaria RDTs yielded invalid results—all from Benin.
+
+* **LASV RT-PCR not conducted**: Overall, 4.9% (357/7,321) of LASV RT-PCR tests were not conducted. Of these, 88% (313/357) were from Benin and 8% (27/357) from Sierra Leone. In Benin, 38% (118/313) of the missing tests occurred between April and June 2023, again linked to the aforementioned rumours. In Sierra Leone, the LASV RT-PCR machine was only delivered in mid-December 2021, and testing began in January 2022; all 27 missed tests occurred prior to that. Other missing tests across all sites occurred sporadically, primarily due to shortages of reagents or equipment. Additionally, 11 LASV RT-PCRs yielded inconclusive results—all from Edo State, Nigeria.
+
+```{r tab-lfsc-missing, eval = TRUE}
+
+gt_lfsc_missing <- readRDS(fs::path(dir_input, "gt_lfsc_missing.rds"))
+
+as_gt(gt_lfsc_missing) |>
+  gt::tab_header(title = "Summary of data completeness for LF suspected cases.")
+
+```
+
+\newpage
+## Statistical Analysis
+
+We conducted associative, exploratory analyses to describe how individual symptoms during suspected case evaluations (SCEs) and baseline household characteristics were associated with LASV RT‑PCR positivity and household-level LF occurrence, respectively.
+
+Both statistical analyses shared the following methodological features:
+
+*   **Cohort Selection**: The Sierra Leone cohort was excluded due to implementation challenges and the absence of confirmed Lassa fever (LF) cases.
+*   **Handling of Missing Data**: A complete-case approach was applied, as missing data were rare (<10%) and did not justify the use of imputation techniques (see Table XX).
+*   **Model Specification**: Odds ratios were estimated using Generalised Linear Mixed Models (GLMMs) with a binomial distribution and logit link (logistic mixed effect model), fitted via adaptive Gaussian quadrature in the R package *{GLMMadaptive}*.
+*   **Adjustment Strategy**: Given the small number of LF-confirmed cases (n = 35 or 32, depending on the analysis), we reported minimally adjusted odds ratios (aOR) rather than fully adjusted estimates. Each model included one primary exposure variable and was adjusted to account for major structural differences in exposure and demographics. To account for multiple testing, p-values were adjusted using the False Discovery Rate (FDR) method. 
+*   **Model Diagnostics**: Residual diagnostics were performed using the *{DHARMa}* R package in [REF], which provides simulation-based checks for mixed-effects models (see Section \@ref(diagnostics) for details).
+
+Details of each analysis are provided below. The R code is available at [https://github.com/epicentre-msf/enable-1.0-LF-incidence](https://github.com/epicentre-msf/enable-1.0-LF-incidence).
+
+### Association Between Symptom Type and LASV RT-PCR Positivity
+
+This analysis aimed to examine associations between clinical presentation during LF suspected case evaluation (SCE) and LASV RT-PCR positivity. Specifically, we assessed whether the presence of individual symptoms, self-reported recent contact with a confirmed LF case, or a positive malaria rapid diagnostic test (RDT) were associated with LASV RT-PCR positivity. Five symptoms: acute deafness, conjunctival haemorrhage, jaundice, neck/face oedema, and tinnitus, were excluded because they were never reported among LF-confirmed cases (see Table XX).
+
+Among the 35 LF-confirmed cases identified during SCE, one was excluded due to a missing SCE form, leaving 34 cases for analysis. Of the 6,776 LASV RT-PCR–negative cases, 907 (13%) were excluded due to missing symptom data, resulting in 5,869 included in the analysis.
+
+Adjusted odds ratios were estimated by fitting separate logistic mixed-effects models for each primary exposure variable. Models were adjusted for site, age, and sex to account for structural differences in exposure and demographics. Given the small number of LF-confirmed cases, age was dichotomised into two categories (2–17 years vs. ≥18 years) rather than the five groups used in descriptive tables (2–5, 6–10, 11–17, 18–50, >50 years). A participant-level random intercept was included to account for individuals with multiple illness episodes.
+
+For each primary exposure variable ($X_k$), we fitted a separate model of the form:
+
+$$
+\text{logit}\big( P(Y_{ij} = 1) \big) = \beta_0 + \beta_1 X_{k,ij} + \beta_2 \text{Site}_{ij} + \beta_3 \text{Age}_{ij} + \beta_4 \text{Sex}_{ij} + u_i
+$$
+
+where:
+
+*   ($Y_{ij}$) is the binary outcome for episode ($j$) of participant ($i$) (1 = LASV RT-PCR positive, 0 = LASV RT-PCR negative),
+*   ($\beta_0$) is the intercept,
+*   ($\beta_1$) is the coefficient for the primary variable of interest,
+*   ($\beta_2$, $\beta_3$, $\beta_4$) are coefficients for site, age, and sex,
+*   ($u_i \sim N(0, \sigma^2)$) is the random effect for participant ID.
+
+We report minimally adjusted odds ratios as ($\exp(\beta_1)$) with 95% confidence intervals. Since one model was fitted per primary variable, all corresponding aOR estimates were combined into a single summary table in the main manuscript (Table 4). The aORs for all covariates in each model, along with the corresponding residual diagnostics, are presented in Section \@ref(diagnostics-symptoms).
+
+```{r tab-symptom-missing, eval = TRUE}
+
+gt_symptom_missing <- readRDS(fs::path(dir_input, "gt_symptom_missing.rds"))
+
+as_gt(gt_symptom_missing) |>
+  gt::tab_header(title = "Summary of data completeness for evaluating associations between symptoms and LASV RT-PCR positivity.")
+
+```
+
+### Household Risk Factors for LF Disease
+
+This analysis examined associations between baseline sociodemographic household characteristics and the presence of at least one LF-confirmed case during the study period. Among 39 LF-confirmed cases, five households reported two cases and one household reported three cases, resulting in n = 32 households with any LF-confirmed case. Household-level data were missing for one household in Nigeria (three participants, no LF-confirmed case), which was excluded. This left n = 1,909 households without LF-confirmed cases for analysis.
+
+Adjusted odds ratios were estimated by fitting separate logistic mixed-effects models for each primary household-level exposure variable. Models were adjusted for number of participants in the household, their total person-time of follow-up, and site to account for differences in exposure opportunity. A community-level random intercept was included to account for clustering of households within communities.
+
+For each primary household-level exposure variable ($X_k$), we fitted a separate model of the form:
+
+$$
+\text{logit}\big( P(Y_{ij} = 1) \big) = \beta_0 + \beta_1 X_{k,ij} + \beta_2 \text{HHParticipants}_{ij} + \beta_3 \text{HHPersonTime}_{ij} + \beta_4 \text{Site}_{ij} + u_j
+$$
+
+where:
+
+*   ($Y_{ij}$) indicates whether household ($i$) in community ($j$) had any LF-confirmed case (1 = yes, 0 = no),
+*   ($\beta_0$) is the intercept,
+*   ($\text{HHParticipants}_{ij}$) is the number of participants in the household, 
+*   ($\text{HHPersonTime}_{ij}$) is the total person-time of follow-up in the household, 
+*   ($\beta_1$) is the coefficient for the primary variable of interest,
+*   ($\beta_2$, $\beta_3$, $\beta_4$) are fixed-effect coefficients for the exposure and adjustment variables,
+*   ($u_j \sim N(0, \sigma^2)$) is the random effect for community.
+
+We report minimally adjusted odds ratios as ($\exp(\beta_1)$) with 95% confidence intervals. Since one model was fitted per primary variable, all corresponding aOR estimates were combined into a single summary table in the main manuscript (Table 6). The aORs for all covariates in each model, along with the corresponding residual diagnostics, are presented in Section \@ref(diagnostics-hh-risk).
+
+#### Sensitivity analysis
+
+To assess the robustness of our findings to potential biases in SCE, we conducted a sensitivity analysis. Given the low overall incidence of suspect cases (approximately one episode every four years, despite a broad case definition), we considered that reporting behavior might differ across participants, potentially influencing who underwent SCE and was tested for LASV. We restricted the primary analysis to households with at least one participant who reported an SCE during the study period and re-evaluated the associations between baseline sociodemographic household characteristics and the presence of at least one LF-confirmed case. Results are presented in Section \@ref(hh-risk-sa).
+
+# Symptoms
+
+## Symptoms of LF suspected cases
+
+```{r fig-lfsc-symptom, fig.height = 9, fig.width = 6, out.width="50%", fig.cap = "Distribution of symptom types and counts reported by suspected Lassa fever cases", eval = TRUE}
+
+fig_lfsc_symptom_combined_sce <- readRDS(fs::path(dir_input, "fig_lfsc_symptom_combined_sce.rds"))
+
+fig_lfsc_symptom_combined_sce
+
+```
+
+## Symptoms by LASV RT-PCR status
+
+```{r fig-lfsc-pcr-symptom, fig.height = 9, fig.width = 6, out.width="50%", fig.cap = "Distribution of symptom types and counts reported by suspected Lassa fever cases, by LASV RT-PCR result. Black horizontal lines represent 95% binomial confidence intervals.", eval = TRUE}
+
+fig_lfsc_pcr_symptom_combined_sce <- readRDS(fs::path(dir_input, "fig_lfsc_pcr_symptom_combined_sce.rds"))
+
+fig_lfsc_pcr_symptom_combined_sce
+
+```
+
+\newpage
+
+# Incidence by site, age, sex and calendar month
+
+## Incidence including Sierra Leone
+
+```{r tab-inc-opt1-with-SLE, eval = TRUE}
+
+tab_inc_opt1_with_SLE <- readRDS(fs::path(dir_input, "gt_inc_opt1_with_SLE.rds")) |> gt::tab_header(title = "Incidence rate of Lassa fever (LF) suspected cases and LF confirmed cases in all sites, including Sierra Leone. Incidence rates are given by site, by age group, by sex and by calendar month, and expressed per 1000 person-years.")
+
+tab_inc_opt1_with_SLE
+
+```
+
+\newpage
+
+## Incidence excluding Sierra Leone
+
+```{r tab-inc-opt1, eval = TRUE}
+
+tab_inc_opt1 <- readRDS(fs::path(dir_input, "gt_inc_opt1.rds")) |> gt::tab_header(title = "Incidence rate of Lassa fever (LF) suspected cases and LF confirmed cases in all sites, excluding Sierra Leone. Incidence rates are given by site, by age group, by sex and by calendar month, and expressed per 1000 person-years.")
+
+tab_inc_opt1
+
+```
+\newpage
+
+### Incidence Rate Ratios
+
+```{r tab-irr-site-age-sex, eval = TRUE}
+
+tab_irr_siteagesex <- readRDS(fs::path(dir_input, "gt_irr_siteagesex.rds")) |> gt::tab_header(title = "Crude incidence rates of LF-confirmed cases per 1000 person-years and adjusted incidence rate ratios (aIRR) by site, age group and sex. Adjusted IRRs for site, age group and sex were obtained from a multivariable model that simultaneously included site, age group and sex as covariates to account for potential confounding and structural differences across sites.")
+
+tab_irr_siteagesex
+
+```
+\newpage
+
+## Incidence by site
+
+### Benin
+
+```{r tab-inc-opt1-BEN, eval = TRUE}
+
+tab_inc_opt1_one_site_BEN <- readRDS(fs::path(dir_input, "gt_inc_opt1_BEN.rds")) |> gt::tab_header(title = "Incidence rate of Lassa fever (LF) suspected cases and LF confirmed cases in Benin site. Incidence rates are given by site, by age group, by sex and by calendar month, and expressed per 1000 person-years.")
+
+tab_inc_opt1_one_site_BEN
+
+```
+\newpage
+### Liberia
+
+```{r tab-inc-opt1-LIB, eval = TRUE}
+
+tab_inc_opt1_one_site_LIB <- readRDS(fs::path(dir_input, "gt_inc_opt1_LIB.rds")) |> gt::tab_header(title = "Incidence rate of Lassa fever (LF) suspected cases and LF confirmed cases in Liberia site. Incidence rates are given by site, by age group, by sex and by calendar month, and expressed per 1000 person-years.")
+
+tab_inc_opt1_one_site_LIB
+
+```
+\newpage
+### Nigeria, Edo state
+
+```{r tab-inc-opt1-NGA, eval = TRUE}
+
+tab_inc_opt1_one_site_NGA <- readRDS(fs::path(dir_input, "gt_inc_opt1_NGA-EDO.rds")) |> gt::tab_header(title = "Incidence rate of Lassa fever (LF) suspected cases and LF confirmed cases in Nigeria site in Edo state. Incidence rates are given by site, by age group, by sex and by calendar month, and expressed per 1000 person-years.")
+
+tab_inc_opt1_one_site_NGA
+
+```
+\newpage
+### Sierra Leone
+
+```{r tab-inc-opt1-SLE, eval = TRUE}
+
+tab_inc_opt1_one_site_SLE <- readRDS(fs::path(dir_input, "gt_inc_opt1_SLE.rds")) |> gt::tab_header(title = "Incidence rate of Lassa fever (LF) suspected cases and LF confirmed cases in Sierra Leone site. Incidence rates are given by site, by age group, by sex and by calendar month, and expressed per 1000 person-years.")
+
+tab_inc_opt1_one_site_SLE
+
+```
+
+\newpage
+# Diagnostics for minimally adjusted models {#diagnostics}
+
+To assess the adequacy of the logistic mixed-effects model, we used the **DHARMa** package in R, which provides simulation-based residual diagnostics for hierarchical models. The procedure involves:
+
+1.  **Simulating Residuals**
+    Residuals were generated by simulating responses under the fitted model and comparing them to the observed data. This approach accounts for the complexity of mixed-effects structures and binomial distributions.
+
+2.  **Graphical Checks**
+    *   **Quantile–Quantile (QQ) Plot**: Compares the distribution of simulated residuals to the expected uniform distribution. Deviations from the diagonal indicate potential misspecification.
+    *   **Quantile Plot**: Displays residuals against predicted values to detect patterns such as heteroskedasticity and overdispersion.
+
+3.  **Statistical Tests**
+    *   **Kolmogorov–Smirnov Test**: Evaluates whether residuals follow a uniform distribution, as expected under a correctly specified model.
+    *   **Dispersion Test**: Checks for overdispersion or underdispersion relative to model assumptions.
+    *   **Outlier Test**: Identifies observations that deviate strongly from the simulated residual distribution.
+
+For each test, if a deviation from model assumptions is detected, the corresponding p-value is reported; otherwise, the result is displayed as n.s. (not significant).
+
+Together, these diagnostics help verify that our model assumptions (distributional form, dispersion, and absence of extreme outliers) were reasonable.
+
+## Type of symptoms {#diagnostics-symptoms}
+
+```{r model-symptom-setup}
+
+model_logistic_symptoms_pcr <- readRDS(fs::path(dir_input, "model_logistic_symptoms_pcr.rds"))
+
+all_variables_symptom <- model_logistic_symptoms_pcr$df_mv$variable |> unlist() |> str_replace_all("\\n", " ")
+
+
+```
+
+
+```{r}
+i <- 1
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+
+```{r}
+i <- 2
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+
+```{r}
+i <- 3
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+
+```{r}
+i <- 4
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 5
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 6
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 7
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 8
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 9
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 10
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 11
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+```{r}
+i <- 12
+```
+### Model for `r all_variables_symptom[i]`
+
+```{r child='model_symptom.Rmd'}
+```
+
+
+## Household risk factors {#diagnostics-hh-risk}
+
+```{r model-hh-risk-setup}
+
+model_logistic_hh_risk <- readRDS(fs::path(dir_input, "model_logistic_hh_risk.rds"))
+
+all_variables_hh_risk <- model_logistic_hh_risk$df_mv$variable |> unlist() |> str_replace_all("\\n", " ")
+
+
+```
+
+
+```{r}
+i <- 1
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 2
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 3
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 4
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 5
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 6
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 7
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 8
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+```{r}
+i <- 9
+```
+### Model for `r all_variables_hh_risk[i]`
+
+```{r child='model_hh_risk.Rmd'}
+```
+
+
+\newpage
+# Sensitivity analysis for household risk factors {#hh-risk-sa}
+
+```{r tab-hh-risk-sa, eval = TRUE}
+
+model_logistic_hh_risk_sa <- readRDS(fs::path(dir_input, "model_logistic_hh_risk_sa.rds"))
+
+as_gt(model_logistic_hh_risk_sa$tab_event_aor) |>
+  gt::tab_header(title = "Characteristics of households with and without any member having a RT-PCR confirmed Lassa virus infection during Enable 1.0, provided that the household reported at least one suspected case of Lassa fever during study follow-up – frequencies, proportions and minimally adjusted odds ratios (aOR)")
+
+```
+

@@ -1,0 +1,14 @@
+```{r }
+
+  var <- all_variables_hh_risk[i]
+  tab <- model_logistic_hh_risk$df_mv$table_full[[i]]
+  as_gt(tab) |> gt::tab_header(title = glue::glue("Minimally adjusted odds ratios for all covariates included in the mixed-effect logistic model for the association between {var} and having any LF case in the household."))
+
+```
+
+```{r fig.cap = "Model diagnostics", fig.height = 6, fig.width = 9, out.width="50%"}
+
+  diag <- model_logistic_hh_risk$df_mv$diag[[i]]
+  plot(diag$simres, title = glue::glue("DHARMa residual for {var} model"))
+
+```
